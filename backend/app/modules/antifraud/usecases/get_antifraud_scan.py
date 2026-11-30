@@ -6,7 +6,7 @@ from app.modules.antifraud.scan_store import AntifraudScanStore
 
 
 class GetAntifraudScanUseCase(UseCase[None, AntifraudScanStatusDto]):
-    required_permission = Permission.ANTIFRAUD_SETTINGS_MANAGE
+    required_permission = Permission.ANTIFRAUD_SCAN_STATUS_VIEW
 
     def __init__(self, antifraud_scan_store: AntifraudScanStore) -> None:
         self._store = antifraud_scan_store

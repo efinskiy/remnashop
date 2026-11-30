@@ -71,7 +71,7 @@ async def test_antifraud_settings_require_an_owner_and_are_off_by_default(
         assert response.json() == {"items": [], "total": 0}
 
 
-async def test_manual_scan_requires_settings_permission_and_queues_once(
+async def test_manual_scan_requires_start_permission_and_queues_once(
     api_app: FastAPI,
     test_container: AsyncContainer,
     config: AppConfig,
@@ -90,8 +90,9 @@ async def test_manual_scan_requires_settings_permission_and_queues_once(
         transport=httpx.ASGITransport(app=api_app), base_url="http://testserver"
     ) as client:
         assert (await client.post(f"{base}/actions/scan", headers=admin)).status_code == 403
-        assert (await client.get(f"{base}/scan", headers=admin)).status_code == 403
-        assert (await client.get(f"{base}/scan", headers=owner)).json() == {
+        response = await client.get(f"{base}/scan", headers=admin)
+        assert response.status_code == 200
+        assert response.json() == {
             "running_id": None,
             "last": None,
         }

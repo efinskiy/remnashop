@@ -35,7 +35,10 @@ export function AntifraudPage() {
         )}
         {permissions.includes("ANTIFRAUD_VIEW") && (
           <IncidentList
-            canScan={permissions.includes("ANTIFRAUD_SETTINGS_MANAGE")}
+            canScan={
+              permissions.includes("ANTIFRAUD_SCAN_START") &&
+              permissions.includes("ANTIFRAUD_SCAN_STATUS_VIEW")
+            }
             canOpen={permissions.includes("ANTIFRAUD_DETAIL_VIEW")}
             canReview={permissions.includes("ANTIFRAUD_REVIEW")}
             canEnforce={permissions.includes("ANTIFRAUD_ENFORCE")}

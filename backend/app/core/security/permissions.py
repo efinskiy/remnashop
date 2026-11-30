@@ -257,6 +257,8 @@ class Permission(UpperStrEnum):
     ANTIFRAUD_ENFORCE = auto()
     ANTIFRAUD_SETTINGS_VIEW = auto()
     ANTIFRAUD_SETTINGS_MANAGE = auto()
+    ANTIFRAUD_SCAN_STATUS_VIEW = auto()
+    ANTIFRAUD_SCAN_START = auto()
     BLACKLIST_VIEW = auto()
     BLACKLIST_SOURCES_VIEW = auto()
     BLACKLIST_SOURCE_DETAIL_VIEW = auto()
@@ -549,6 +551,8 @@ PERMISSION_METADATA: Final[dict[Permission, PermissionMeta]] = {
     Permission.ANTIFRAUD_ENFORCE: PermissionMeta(resource="antifraud", kind="write"),
     Permission.ANTIFRAUD_SETTINGS_VIEW: PermissionMeta(resource="antifraud", kind="read"),
     Permission.ANTIFRAUD_SETTINGS_MANAGE: PermissionMeta(resource="antifraud", kind="write"),
+    Permission.ANTIFRAUD_SCAN_STATUS_VIEW: PermissionMeta(resource="antifraud", kind="read"),
+    Permission.ANTIFRAUD_SCAN_START: PermissionMeta(resource="antifraud", kind="write"),
     Permission.BLACKLIST_VIEW: PermissionMeta(resource="blacklist", kind="read"),
     Permission.BLACKLIST_SOURCES_VIEW: PermissionMeta(resource="blacklist", kind="read"),
     Permission.BLACKLIST_SOURCE_DETAIL_VIEW: PermissionMeta(resource="blacklist", kind="read"),
@@ -605,6 +609,7 @@ _TOKEN_EXCLUDED_PERMISSIONS: Final[frozenset[Permission]] = frozenset(
         Permission.ANTIFRAUD_REVIEW,
         Permission.ANTIFRAUD_ENFORCE,
         Permission.ANTIFRAUD_SETTINGS_MANAGE,
+        Permission.ANTIFRAUD_SCAN_START,
         # login methods: an issuer of one's own logs in as any linked identity
         Permission.OAUTH_SETTINGS_MANAGE,
         # SMTP credentials and the server sign-in codes are mailed through
@@ -729,6 +734,7 @@ _OWNER_DEFAULT_PERMISSIONS: Final[frozenset[Permission]] = frozenset(
     {
         Permission.ANTIFRAUD_ENFORCE,
         Permission.ANTIFRAUD_SETTINGS_MANAGE,
+        Permission.ANTIFRAUD_SCAN_START,
         Permission.OAUTH_SETTINGS_MANAGE,
         Permission.EMAIL_SETTINGS_MANAGE,
         Permission.EMAIL_SETTINGS_RESET,

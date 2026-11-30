@@ -2645,6 +2645,8 @@
     "ANTIFRAUD_ENFORCE": "Apply antifraud restrictions",
     "ANTIFRAUD_SETTINGS_VIEW": "View antifraud settings",
     "ANTIFRAUD_SETTINGS_MANAGE": "Manage automatic antifraud response",
+    "ANTIFRAUD_SCAN_STATUS_VIEW": "View antifraud device scan status",
+    "ANTIFRAUD_SCAN_START": "Start antifraud device scans",
     "BLACKLIST_VIEW": "View blacklist",
     "BLACKLIST_SOURCES_VIEW": "View blacklist sources",
     "BLACKLIST_SOURCE_DETAIL_VIEW": "View a blacklist source",

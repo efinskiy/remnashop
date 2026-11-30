@@ -1,4 +1,4 @@
-from typing import Final
+from typing import Final, Optional
 from uuid import uuid4
 
 from redis.asyncio import Redis
@@ -25,7 +25,7 @@ class AntifraudScanStore:
     def __init__(self, redis: Redis) -> None:
         self._redis = redis
 
-    async def claim(self) -> str | None:
+    async def claim(self) -> Optional[str]:
         scan_id = uuid4().hex
         if await self._redis.set(_RUNNING_KEY, scan_id, ex=TTL_1H, nx=True):
             return scan_id

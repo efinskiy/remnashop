@@ -2733,6 +2733,8 @@
     "ANTIFRAUD_ENFORCE": "Применение мер антифрода",
     "ANTIFRAUD_SETTINGS_VIEW": "Просмотр настроек антифрода",
     "ANTIFRAUD_SETTINGS_MANAGE": "Управление автоматической реакцией антифрода",
+    "ANTIFRAUD_SCAN_STATUS_VIEW": "Просмотр статуса проверки устройств",
+    "ANTIFRAUD_SCAN_START": "Запуск проверки устройств",
     "BLACKLIST_VIEW": "Просмотр чёрного списка",
     "BLACKLIST_SOURCES_VIEW": "Просмотр источников чёрного списка",
     "BLACKLIST_SOURCE_DETAIL_VIEW": "Просмотр источника чёрного списка",

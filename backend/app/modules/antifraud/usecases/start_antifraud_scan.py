@@ -12,7 +12,7 @@ from app.modules.users import UserDto
 
 
 class StartAntifraudScanUseCase(UseCase[None, AntifraudScanStatusDto, UserDto]):
-    required_permission = Permission.ANTIFRAUD_SETTINGS_MANAGE
+    required_permission = Permission.ANTIFRAUD_SCAN_START
 
     def __init__(
         self,
