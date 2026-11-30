@@ -251,6 +251,12 @@ class Permission(UpperStrEnum):
     BACKUPS_RUN_DELETE = auto()
     BACKUPS_RUN_CANCEL = auto()
     BACKUPS_STATS_VIEW = auto()
+    ANTIFRAUD_VIEW = auto()
+    ANTIFRAUD_DETAIL_VIEW = auto()
+    ANTIFRAUD_REVIEW = auto()
+    ANTIFRAUD_ENFORCE = auto()
+    ANTIFRAUD_SETTINGS_VIEW = auto()
+    ANTIFRAUD_SETTINGS_MANAGE = auto()
     BLACKLIST_VIEW = auto()
     BLACKLIST_SOURCES_VIEW = auto()
     BLACKLIST_SOURCE_DETAIL_VIEW = auto()
@@ -537,6 +543,12 @@ PERMISSION_METADATA: Final[dict[Permission, PermissionMeta]] = {
     Permission.BACKUPS_RUN_CANCEL: PermissionMeta(resource="backups", kind="write"),
     Permission.BACKUPS_RUN_DELETE: PermissionMeta(resource="backups", kind="write"),
     Permission.BACKUPS_STATS_VIEW: PermissionMeta(resource="backups", kind="read"),
+    Permission.ANTIFRAUD_VIEW: PermissionMeta(resource="antifraud", kind="read"),
+    Permission.ANTIFRAUD_DETAIL_VIEW: PermissionMeta(resource="antifraud", kind="read"),
+    Permission.ANTIFRAUD_REVIEW: PermissionMeta(resource="antifraud", kind="write"),
+    Permission.ANTIFRAUD_ENFORCE: PermissionMeta(resource="antifraud", kind="write"),
+    Permission.ANTIFRAUD_SETTINGS_VIEW: PermissionMeta(resource="antifraud", kind="read"),
+    Permission.ANTIFRAUD_SETTINGS_MANAGE: PermissionMeta(resource="antifraud", kind="write"),
     Permission.BLACKLIST_VIEW: PermissionMeta(resource="blacklist", kind="read"),
     Permission.BLACKLIST_SOURCES_VIEW: PermissionMeta(resource="blacklist", kind="read"),
     Permission.BLACKLIST_SOURCE_DETAIL_VIEW: PermissionMeta(resource="blacklist", kind="read"),
@@ -590,6 +602,9 @@ GRANTABLE_PERMISSIONS: Final[frozenset[Permission]] = frozenset(PERMISSION_METAD
 # it can't call.
 _TOKEN_EXCLUDED_PERMISSIONS: Final[frozenset[Permission]] = frozenset(
     {
+        Permission.ANTIFRAUD_REVIEW,
+        Permission.ANTIFRAUD_ENFORCE,
+        Permission.ANTIFRAUD_SETTINGS_MANAGE,
         # login methods: an issuer of one's own logs in as any linked identity
         Permission.OAUTH_SETTINGS_MANAGE,
         # SMTP credentials and the server sign-in codes are mailed through
@@ -712,6 +727,8 @@ _OWNER_DEFAULT_RESOURCES: Final[frozenset[str]] = frozenset(
 )
 _OWNER_DEFAULT_PERMISSIONS: Final[frozenset[Permission]] = frozenset(
     {
+        Permission.ANTIFRAUD_ENFORCE,
+        Permission.ANTIFRAUD_SETTINGS_MANAGE,
         Permission.OAUTH_SETTINGS_MANAGE,
         Permission.EMAIL_SETTINGS_MANAGE,
         Permission.EMAIL_SETTINGS_RESET,
